@@ -272,7 +272,7 @@ python -m gprMax examples/cylinder_Ascan_2D.in
 marimo run toolboxes/Marimo/ascan_dashboard.py
 ```
 
-Full setup and usage notes, including a troubleshooting section, are in [`toolboxes/Marimo/README.md`](https://github.com/alphaleporus/gprMax/blob/gsoc/component-4-recipes/toolboxes/Marimo/README.md).
+Full setup and usage notes, including a troubleshooting section, are in [`toolboxes/Marimo/README.md`](https://github.com/alphaleporus/gprMax/blob/gsoc-2026-final/toolboxes/Marimo/README.md).
 
 <div class="contact" markdown="0">
   <span class="who">Gaurav Sharma</span>
