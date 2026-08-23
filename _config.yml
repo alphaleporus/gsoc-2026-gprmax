@@ -1,5 +1,5 @@
 title: Reactive Simulation and Analytics
-description: Six reactive marimo notebooks and four pure-Python modules for gprMax, built for Google Summer of Code 2026, plus three bugs found in its existing plotting and progress code.
+description: Six reactive marimo notebooks and four tested Python modules for gprMax, built for Google Summer of Code 2026 by Gaurav Sharma.
 theme: jekyll-theme-cayman
 show_downloads: false
 

@@ -7,19 +7,23 @@
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <meta name="theme-color" content="#0a3a30">
 
-<!-- Link previews. og:image must be an absolute URL or LinkedIn and
-     Facebook drop it, which is why site.url is set in _config.yml. -->
+<!-- Link previews. og:image must be an absolute URL or LinkedIn and Facebook
+     drop it, which is why site.url is set in _config.yml. The card is 1200x630,
+     the 1.91:1 ratio every platform crops to. -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Gaurav Sharma">
 <meta property="og:title" content="Integrating marimo with gprMax">
-<meta property="og:description" content="Google Summer of Code 2026 work product. Six reactive notebooks and four pure-Python modules for ground-penetrating radar simulation, 156 tests at 99% coverage, and three bugs found in gprMax's existing plotting and progress code.">
-<meta property="og:image" content="{{ '/assets/bscan-radargram.png' | absolute_url }}">
-<meta property="og:image:width" content="1400">
-<meta property="og:image:height" content="1100">
+<meta property="og:description" content="Six reactive notebooks and four tested modules for ground-penetrating radar simulation, plus three bugs found in gprMax.">
+<meta property="og:image" content="{{ '/assets/og-image.png' | absolute_url }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Integrating marimo with gprMax, Google Summer of Code 2026 final submission by Gaurav Sharma">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@alphaleporus">
 <meta name="twitter:title" content="Integrating marimo with gprMax">
-<meta name="twitter:description" content="Google Summer of Code 2026 work product. Six reactive notebooks for ground-penetrating radar simulation, and three bugs found in gprMax's existing code.">
-<meta name="twitter:image" content="{{ '/assets/bscan-radargram.png' | absolute_url }}">
+<meta name="twitter:description" content="Six reactive notebooks and four tested modules for ground-penetrating radar simulation, plus three bugs found in gprMax.">
+<meta name="twitter:image" content="{{ '/assets/og-image.png' | absolute_url }}">
+<meta name="twitter:image:alt" content="Integrating marimo with gprMax, Google Summer of Code 2026 final submission by Gaurav Sharma">
