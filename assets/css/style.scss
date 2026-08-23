@@ -1,0 +1,186 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+/* ---- palette ---------------------------------------------------------- */
+:root {
+  --ink:        #24292f;
+  --ink-soft:   #57606a;
+  --rule:       #e6eaef;
+  --accent:     #1a7f5a;
+  --accent-dim: #e8f3ee;
+  --amber:      #b8860b;
+  --amber-dim:  #fdf6e3;
+  --panel:      #f8fafb;
+}
+
+/* ---- header ----------------------------------------------------------- */
+.page-header {
+  background-image: linear-gradient(120deg, #12343b 0%, #1a7f5a 100%);
+  padding: 4rem 1rem 3rem;
+}
+.project-name  { font-weight: 700; letter-spacing: -0.02em; }
+.project-tagline { opacity: 0.82; font-weight: 300; }
+
+/* ---- body ------------------------------------------------------------- */
+.main-content {
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.62;
+}
+.main-content h2 {
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.35rem;
+  margin-top: 2.6rem;
+}
+.main-content h3 {
+  color: var(--ink);
+  font-size: 1.18rem;
+  margin-top: 2rem;
+}
+.main-content hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.6rem 0;
+}
+
+/* ---- meta strip under the header -------------------------------------- */
+.meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1.1rem;
+  margin: 0 0 2rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 0.96rem;
+}
+.meta dt { font-weight: 600; color: var(--ink-soft); }
+.meta dd { margin: 0; }
+
+/* ---- logo row --------------------------------------------------------- */
+.logos {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 0 0 1.6rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.logos img { height: 44px; width: auto; margin: 0; border: 0; box-shadow: none; }
+@media (max-width: 42rem) {
+  .logos { gap: 1.2rem; }
+  .logos img { height: 32px; }
+}
+
+/* ---- headline numbers ------------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  margin: 2rem 0;
+}
+.stat {
+  padding: 1rem 0.8rem;
+  background: var(--accent-dim);
+  border-radius: 8px;
+  text-align: center;
+}
+.stat b {
+  display: block;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.stat span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 42rem) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- figures ---------------------------------------------------------- */
+.main-content img {
+  display: block;
+  margin: 1.6rem auto 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(16, 24, 32, 0.07);
+  max-width: 100%;
+}
+/* the italic paragraph straight after an image is its caption */
+.main-content p > em:only-child {
+  display: block;
+  margin: 0 auto 2rem;
+  max-width: 46rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ---- tables ----------------------------------------------------------- */
+.main-content table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 1.4rem 0;
+}
+.main-content table th {
+  background: var(--panel);
+  border-bottom: 2px solid var(--rule);
+  text-align: left;
+}
+.main-content table td { border-bottom: 1px solid var(--rule); }
+.main-content table tr:nth-child(even) { background: transparent; }
+.main-content table tr:last-child td { border-bottom: 0; }
+
+/* ---- code ------------------------------------------------------------- */
+.main-content code {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.12em 0.36em;
+  font-size: 0.88em;
+}
+.main-content pre {
+  background: #0f1b21;
+  border: 0;
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+}
+.main-content pre code { background: transparent; border: 0; color: #d7e3e8; }
+
+/* ---- callout for the honest-limits note ------------------------------- */
+.main-content blockquote {
+  border-left: 3px solid var(--amber);
+  background: var(--amber-dim);
+  color: var(--ink);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 6px 6px 0;
+  margin: 1.6rem 0;
+}
+.main-content blockquote p:last-child { margin-bottom: 0; }
+
+/* ---- animated figures get a touch more presence ----------------------- */
+.main-content img[src$=".gif"] {
+  box-shadow: 0 2px 10px rgba(16, 24, 32, 0.13);
+}
+
+/* the terminal screenshot has its own dark frame already */
+.main-content img[src$="tests.png"] {
+  border-color: #2a3439;
+}
+
+/* ---- footer ----------------------------------------------------------- */
+.site-footer { border-top: 1px solid var(--rule); }

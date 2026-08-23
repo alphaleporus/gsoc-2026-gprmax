@@ -1,20 +1,33 @@
-## Google Summer of Code 2026
+<div class="logos" markdown="0">
+  <img src="assets/gprmax-logo.png" alt="gprMax">
+  <img src="assets/gsoc-logo.png" alt="Google Summer of Code">
+</div>
 
-**Organisation** · [gprMax](https://github.com/gprMax/gprMax) — Project 2, medium, 175 hours
-**Contributor** · Gaurav Sharma ([alphaleporus](https://github.com/alphaleporus))
-**Mentors** · Prof. Antonis Giannopoulos, Prof. Craig Warren, Iraklis Giannakis, Zach Wilson, Petroula Karacosta
-
----
+<dl class="meta" markdown="0">
+  <dt>Organisation</dt>
+  <dd><a href="https://github.com/gprMax/gprMax">gprMax</a> — Project 2, medium, 175 hours</dd>
+  <dt>Contributor</dt>
+  <dd>Gaurav Sharma (<a href="https://github.com/alphaleporus">alphaleporus</a>)</dd>
+  <dt>Mentors</dt>
+  <dd>Prof. Antonis Giannopoulos, Prof. Craig Warren, Iraklis Giannakis, Zach Wilson, Petroula Karacosta</dd>
+</dl>
 
 gprMax is an FDTD solver for ground-penetrating radar. Looking at what it produces meant editing a text file, re-running the solver from a terminal, and running a matplotlib script that decided for you what to show.
 
-This project replaced that loop with six reactive [marimo](https://marimo.io) notebooks and four pure-Python modules: a parameter editor with a live geometry preview, a progress tracker, interactive post-processing for A-scans and B-scans, and two notebooks that combine them. 156 tests, 99% line coverage on the modules.
+This project replaced that loop with six reactive [marimo](https://marimo.io) notebooks and four pure-Python modules: a parameter editor with a live geometry preview, a progress tracker, interactive post-processing for A-scans and B-scans, and two notebooks that combine them.
 
 Along the way it turned up three bugs in gprMax's existing plotting and progress code, and a limit of hyperbola velocity analysis that the tooling now states rather than hides.
 
-![B-scan radargram with the predicted hyperbola overlaid](assets/bscan-hyperbola.png)
+<div class="stats" markdown="0">
+  <div class="stat"><b>6</b><span>notebooks</span></div>
+  <div class="stat"><b>156</b><span>tests</span></div>
+  <div class="stat"><b>99%</b><span>module coverage</span></div>
+  <div class="stat"><b>7</b><span>pull requests</span></div>
+</div>
 
-*A 60-trace radargram of a buried metal cylinder, background removed and SEC gain applied, with the hyperbola predicted from the model geometry drawn on top. The apex lands at source x = 0.100 m, which is where the antenna midpoint crosses the target.*
+![B-scan radargram of a buried cylinder with the applied gain curve below it](assets/bscan-radargram.png)
+
+*A 60-trace radargram of a metal cylinder buried in a dielectric half-space, exponential gain applied. The hyperbola is the cylinder; the flat bands above it are the direct wave between the two antennas. The panel underneath is the gain curve that was applied, which is the difference between a plot you can read and a plot you have to trust.*
 
 ---
 
@@ -38,9 +51,15 @@ Everything lives in `toolboxes/Marimo/`. Four files have no marimo import at all
 | `recipes/ascan_workflow.py` | Parameters, input file, solver run and waveform in one notebook, with arrival times predicted before the solver starts. |
 | `recipes/velocity_permittivity.py` | Predicted hyperbola overlaid on a real radargram, with permittivity recovered from the measured apex. |
 
+![Driving the A-scan dashboard: adding traces, switching appearance, applying a gain](assets/ascan-dashboard.gif)
+
+*The A-scan dashboard. Traces are added one at a time from any file, receiver and component, and every control re-runs only the cells that depend on it.*
+
 ### Gain, and showing what it did
 
-![A-scan with a dB gain applied and the gain curve drawn underneath](assets/gain-curve.png)
+![A-scan with Ez and Hx on separate axes and SEC gain applied](assets/ascan-gain.png)
+
+*Ez and Hx from the same run, SEC gain applied to both. E-fields and H-fields get separate axes, since V/m and A/m do not belong on one scale.*
 
 Six gain functions: constant, linear, power `t^b`, exponential `exp(a·t)`, dB per ns, and SEC `exp(a·t)·t^b`, which is the one most published GPR processing uses. The same function applies to a single trace and broadcasts across a whole radargram, so the two cannot drift apart.
 
@@ -48,15 +67,35 @@ The curve that was applied is always drawn underneath the plot. A gained trace o
 
 ### Free-space subtraction
 
-![A-scan with the free-space reference subtracted, leaving only the target response](assets/subtraction.png)
-
 Run the model twice, once with the target and once without, and subtract. Everything the two runs share cancels — the source pulse, the antenna coupling, any flat-interface reflection — and what survives is the target. In the standard example the cylinder response is about a tenth of the direct wave and hard to pick out. After subtraction it is the largest thing in the trace.
 
 ### Frequency domain
 
-![Power spectrum with a zero-amplitude component flagged rather than drawn](assets/spectrum.png)
-
 The transform is gprMax's own `fft_power`, imported rather than reimplemented so results match `plot_Ascan.py`. Two things about that function needed handling at the call site, both described below.
+
+### Radargrams, live or after the fact
+
+![Watching a B-scan assemble trace by trace while the solver writes it](assets/bscan-live.gif)
+
+*Part 1 watches a directory while gprMax writes one closed file per trace, appending each to the radargram as it lands. Each tick reads only unseen files, so it never rebuilds from scratch.*
+
+The same matrix drives a 3D surface, which is sometimes the easier way to see how a reflection changes across the profile.
+
+![Rotating the radargram as a 3D surface](assets/bscan-3d.gif)
+
+*The 3D view and the heatmap are the same assembled matrix and the same processing, drawn two ways.*
+
+### The recipes
+
+Two notebooks put the pieces together, and both state a physical prediction before showing you the answer.
+
+![Setting parameters, running the solver, and reading the waveform back in one notebook](assets/recipe-workflow.gif)
+
+*Parameters to input file to solver run to waveform. The arrival times are predicted from the geometry before the solver starts, so the notebook can warn you that a reflection will land outside your time window rather than letting you find out afterwards.*
+
+![Loading a B-scan and fitting the predicted hyperbola to it](assets/recipe-velocity.gif)
+
+*Load a radargram, and the notebook draws the hyperbola a target at a given depth and permittivity would produce. Move the slider until the curve sits on the reflection, and the slider is telling you the permittivity.*
 
 ---
 
@@ -111,6 +150,10 @@ One consequence is worth recording. Permittivity goes as the square of elapsed t
 | **Combined** | **156** | **325** | **99%** |
 
 All against synthetic HDF5 fixtures, so none need a real simulation output or a built gprMax.
+
+![pytest output for the full test directory](assets/tests.png)
+
+*The whole `tests/` directory. The four files above account for 156 of these; the remainder, and all six skips, belong to gprMax's own suite.*
 
 The two dashboards measure 0%. A marimo notebook is a `marimo.App` object with `@app.cell` functions and no importable surface for pytest to reach, which is the reason for splitting the logic into modules in the first place.
 
