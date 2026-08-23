@@ -1,11 +1,12 @@
 <div class="logos" markdown="0">
   <img src="assets/gprmax-logo.png" alt="gprMax">
+  <img src="assets/marimo-logo.svg" alt="marimo">
   <img src="assets/gsoc-logo.png" alt="Google Summer of Code">
 </div>
 
 <dl class="meta" markdown="0">
   <dt>Organisation</dt>
-  <dd><a href="https://github.com/gprMax/gprMax">gprMax</a> — Project 2, medium, 175 hours</dd>
+  <dd><a href="https://github.com/gprMax/gprMax">gprMax</a>, Project 2, medium, 175 hours</dd>
   <dt>Contributor</dt>
   <dd>Gaurav Sharma (<a href="https://github.com/alphaleporus">alphaleporus</a>)</dd>
   <dt>Mentors</dt>
@@ -13,6 +14,10 @@
 </dl>
 
 gprMax is an FDTD solver for ground-penetrating radar. Looking at what it produces meant editing a text file, re-running the solver from a terminal, and running a matplotlib script that decided for you what to show.
+
+![The output of the existing plot_Bscan.py script](assets/plot-bscan-existing.webp)
+
+*What `plot_Bscan.py` gives you: one static figure, trace number on the horizontal axis, no processing, nothing to adjust without editing the script and running it again.*
 
 This project replaced that loop with six reactive [marimo](https://marimo.io) notebooks and four pure-Python modules: a parameter editor with a live geometry preview, a progress tracker, interactive post-processing for A-scans and B-scans, and two notebooks that combine them.
 
@@ -67,7 +72,7 @@ The curve that was applied is always drawn underneath the plot. A gained trace o
 
 ### Free-space subtraction
 
-Run the model twice, once with the target and once without, and subtract. Everything the two runs share cancels — the source pulse, the antenna coupling, any flat-interface reflection — and what survives is the target. In the standard example the cylinder response is about a tenth of the direct wave and hard to pick out. After subtraction it is the largest thing in the trace.
+Run the model twice, once with the target and once without, and subtract. Everything the two runs share cancels: the source pulse, the antenna coupling, any flat-interface reflection. What survives is the target. In the standard example the cylinder response is about a tenth of the direct wave and hard to pick out. After subtraction it is the largest thing in the trace.
 
 ### Frequency domain
 
@@ -111,7 +116,7 @@ An all-zero trace reaches the same path and produces `-inf`, which the function'
 
 **gprMax's tqdm progress goes to stdout, not stderr.** The repository's own development notes said stderr. Redirecting the two streams separately on a real run returned zero bytes on stderr. There is also no callback or hook API for progress, so parsing the output stream is the only option available rather than a workaround for one.
 
-**The ricker source delay is a third of the standard time window.** gprMax defines the ricker at `t - sqrt(2)/f`, so a 1.5 GHz pulse leaves 0.943 ns after the simulation begins — 31% of the 3 ns window the standard examples use. Any predicted arrival that omits it is wrong by a third of the plot. It is also not recoverable from the output file, which stores dt, iterations, grid and source position but not the source waveform.
+**The ricker source delay is a third of the standard time window.** gprMax defines the ricker at `t - sqrt(2)/f`, so a 1.5 GHz pulse leaves 0.943 ns after the simulation begins, which is 31% of the 3 ns window the standard examples use. Any predicted arrival that omits it is wrong by a third of the plot. It is also not recoverable from the output file, which stores dt, iterations, grid and source position but not the source waveform.
 
 **Depth and permittivity cannot be recovered together.** Fitting a full twenty-trace hyperbola with the source delay known recovers depth to half a millimetre and permittivity to 0.05. Let the delay float as well, and the same data admits permittivities anywhere from roughly 4 to 7 at sub-picosecond residual. The velocity recipe takes depth as an input, and says why.
 
@@ -133,7 +138,7 @@ Confirmed by running rather than reading documentation. Several of these do not 
 
 The B-scan work was checked against a real 60-trace run of `cylinder_Bscan_2D.in` on gprMax 4.0.0b0, numerically rather than by eye.
 
-The direct wave arrives at 1.113 ns in every trace with zero spread, which is correct: source and receiver step together with a fixed 0.04 m separation, so nothing shifts the direct coupling. The cylinder reflection moves monotonically from 2.486 ns to 2.227 ns as the source advances, and the hyperbola turns over at source x = 0.100 m — the predicted position, since the cylinder sits at x = 0.120 m and the antenna midpoint trails the source by half the 0.040 m separation.
+The direct wave arrives at 1.113 ns in every trace with zero spread, which is correct: source and receiver step together with a fixed 0.04 m separation, so nothing shifts the direct coupling. The cylinder reflection moves monotonically from 2.486 ns to 2.227 ns as the source advances, and the hyperbola turns over at source x = 0.100 m, the predicted position, since the cylinder sits at x = 0.120 m and the antenna midpoint trails the source by half the 0.040 m separation.
 
 The analytic model reproduces those arrivals to within about 4%, arriving slightly late. That gap is not removable and is not a modelling error to tune away: the model gives the geometric arrival of an idealised impulse off the nearest point of the target, while the measurement is the peak of a finite-bandwidth wavelet that has propagated through a dispersive FDTD grid.
 
@@ -189,7 +194,7 @@ The proposal described a fairly plain A-scan viewer: read one file, plot Ez, add
 
 On 2 July, Prof. Giannopoulos redirected it. What he wanted was a robust foundation for handling the data and options for visualising it, and only then functions that do things to the data. Read as many files as needed, hold the information so the user can plot as they choose, and give them an active element for picking a component from the many read from file.
 
-That turned the design from a funnel — load, pick, plot, in that order — into a workspace where everything loads up front and traces are picked interactively. It is why `h5_reader.py` exists at all. It was not in the proposal.
+That turned the design from a funnel, load then pick then plot, into a workspace where everything loads up front and traces are picked interactively. It is why `h5_reader.py` exists at all. It was not in the proposal.
 
 A second call on 29 July added the amplitude processing: gain functions that compose from a single trace onto a whole radargram, with the applied curve displayable. That became `processing.py`.
 
@@ -229,7 +234,7 @@ An Apple Silicon `setup.py` fix works locally but was never submitted as its own
 
 Almost every real finding in this project came from checking something that had already been written down.
 
-The development notes said progress went to stderr; a real run said otherwise. The obvious reading of `fft_power` is that it returns a spectrum, and reading it line by line shows it also normalises, which changes what an overlay means. The textbook hyperbola looks like it should fit a gprMax B-scan, and it does not until the source waveform delay is in it — a delay that is not in the output file at all. Each of those cost an hour to check. Not checking would have cost a plausible, wrong result.
+The development notes said progress went to stderr; a real run said otherwise. The obvious reading of `fft_power` is that it returns a spectrum, and reading it line by line shows it also normalises, which changes what an overlay means. The textbook hyperbola looks like it should fit a gprMax B-scan, and it does not until the source waveform delay is in it, a delay that is not in the output file at all. Each of those cost an hour to check. Not checking would have cost a plausible, wrong result.
 
 The other thing is that a research tool has to be honest about its own limits. It would have been easy to make the velocity recipe report 6.0 by nudging the geometry until it did. It reports 5.5 and explains why, because a tool that quietly tunes itself toward the expected answer is worse than no tool.
 
