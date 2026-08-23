@@ -1,0 +1,19 @@
+<!-- Favicons. relative_url keeps these correct on a project page, where the
+     site is served from /gsoc-2026-gprmax/ rather than the domain root. -->
+<link rel="icon" type="image/png" sizes="96x96" href="{{ '/favicon-96x96.png' | relative_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
+<link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+<meta name="theme-color" content="#0a3a30">
+
+<!-- Link previews, for when this is shared on LinkedIn or anywhere else -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reactive Simulation and Analytics: Integrating marimo with gprMax">
+<meta property="og:description" content="Google Summer of Code 2026 work product. Six reactive marimo notebooks and four pure-Python modules for gprMax, plus three bugs found in its existing plotting and progress code.">
+<meta property="og:image" content="{{ '/assets/bscan-radargram.png' | absolute_url }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reactive Simulation and Analytics: Integrating marimo with gprMax">
+<meta name="twitter:description" content="Google Summer of Code 2026 work product for gprMax.">
+<meta name="twitter:image" content="{{ '/assets/bscan-radargram.png' | absolute_url }}">
