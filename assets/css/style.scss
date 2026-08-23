@@ -67,16 +67,31 @@
 .meta {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 0.3rem 1.1rem;
+  /* Cayman gives dd a bottom margin, which makes each row taller than its
+     label and leaves the two out of line. Aligning first baselines and
+     zeroing the margins puts the label level with its value. */
+  align-items: baseline;
+  gap: 0.7rem 1.4rem;
   margin: 0 0 2rem;
-  padding: 1.1rem 1.3rem;
+  padding: 1.2rem 1.4rem;
   background: var(--panel);
   border: 1px solid var(--rule);
   border-radius: 8px;
   font-size: 0.96rem;
+  line-height: 1.5;
 }
-.meta dt { font-weight: 600; color: var(--ink-soft); }
-.meta dd { margin: 0; }
+.main-content .meta dt {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.main-content .meta dd { margin: 0; padding: 0; }
+@media (max-width: 34rem) {
+  .meta { grid-template-columns: 1fr; gap: 0.15rem; }
+  .main-content .meta dd { margin-bottom: 0.7rem; }
+}
 
 /* ---- logo row --------------------------------------------------------- */
 .logos {
