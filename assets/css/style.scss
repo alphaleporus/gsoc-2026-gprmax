@@ -93,6 +93,32 @@
   .main-content .meta dd { margin-bottom: 0.7rem; }
 }
 
+/* ---- social links, inside the metadata panel -------------------------- */
+.meta dd.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+.meta dd.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s ease;
+}
+.meta dd.social a:hover { color: var(--accent); text-decoration: none; }
+.meta dd.social svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  flex: 0 0 auto;
+  opacity: 0.75;
+}
+.meta dd.social a:hover svg { opacity: 1; }
+
 /* ---- logo row --------------------------------------------------------- */
 .logos {
   display: flex;
@@ -230,6 +256,39 @@
 /* the terminal screenshot has its own dark frame already */
 .main-content img[src$="tests.png"] {
   border-color: #2a3439;
+}
+
+/* ---- contact row ------------------------------------------------------ */
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin: 3rem 0 0.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.contact .who { font-weight: 600; color: var(--ink); }
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.contact a:hover { color: var(--accent); text-decoration: none; }
+.contact svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  flex: none;
+}
+@media (max-width: 34rem) {
+  .contact { gap: 1rem; font-size: 0.9rem; }
 }
 
 /* ---- footer ----------------------------------------------------------- */

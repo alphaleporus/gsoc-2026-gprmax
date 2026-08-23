@@ -1,4 +1,9 @@
 title: Reactive Simulation and Analytics
-description: Integrating marimo with gprMax, Google Summer of Code 2026
+description: Six reactive marimo notebooks and four pure-Python modules for gprMax, built for Google Summer of Code 2026, plus three bugs found in its existing plotting and progress code.
 theme: jekyll-theme-cayman
 show_downloads: false
+
+# absolute_url needs both of these. Without site.url the og:image tag emits a
+# bare path, and LinkedIn and Facebook drop the preview image entirely.
+url: https://alphaleporus.github.io
+baseurl: /gsoc-2026-gprmax
