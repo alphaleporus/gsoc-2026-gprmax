@@ -1,5 +1,5 @@
 <div class="logos" markdown="0">
-  <img src="assets/gprmax-logo.png" alt="gprMax">
+  <img src="assets/gprmax-v4-logo.png" alt="gprMax">
   <img src="assets/marimo-logo.svg" alt="marimo">
   <img src="assets/gsoc-logo.png" alt="Google Summer of Code">
 </div>
