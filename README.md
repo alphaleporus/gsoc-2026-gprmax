@@ -1,8 +1,12 @@
 # Reactive Simulation and Analytics: Integrating marimo with gprMax
 
-Source for my Google Summer of Code 2026 work product page.
+Source for my Google Summer of Code 2026 work product page. Mentored by Prof. Antonis Giannopoulos and
+Prof. Craig Warren, University of Edinburgh.
 
 **Read it here: [alphaleporus.github.io/gsoc-2026-gprmax](https://alphaleporus.github.io/gsoc-2026-gprmax/)**
+· **Try one notebook in the browser: [A-scan explorer](https://alphaleporus.github.io/gprmax-marimo-demo/)**
+
+![The A-scan dashboard: two gprMax traces overlaid, with gain and background subtraction controls](assets/ascan-dashboard.gif)
 
 This repository holds the page itself. The code the page describes lives in
 gprMax.
